@@ -56,10 +56,6 @@ h1 { display: flex; align-items: center; gap: 8px; font-size: 42px; font-weight:
 .original img, .cover { display: block; width: 100%; height: auto; }
 .lettered { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
 .original { display: none; }
-@media (min-width: 600px) {
-  :lang(ko).comic .original { display: block; }
-  :lang(ko).comic .lettered { display: none; }
-}
 .panel {
   display: flex;
   flex-direction: column;
@@ -135,6 +131,36 @@ footer .support-coin { margin-inline-start: auto; position: relative; }
   .accounts svg { grid-row: auto; width: 22px; height: 22px; }
   .accounts small { text-align: right; }
   .link-group { gap: 0 10px; }
+}
+
+@media (min-width: 560px) {
+  .page { width: min(calc(100% - 32px), 800px); }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .comic {
+    container-type: inline-size;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .comic .original, .comic .lettered { align-self: center; }
+  .features {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 0;
+  }
+  .caption { padding: 8px 10px; }
+  .caption h2 { font-size: clamp(16px, 2.5vw, 21px); }
+  .arrow { width: 26px; height: 26px; font-size: 19px; }
+  .panel p { font-size: clamp(13px, 3.4cqi, 17px); }
+  /* The original lettering stays readable once the comic itself is wide enough. */
+  @container (min-width: 440px) {
+    .comic:lang(ko) .original { display: block; }
+    .comic:lang(ko) .lettered { display: none; }
+  }
 }
 
 .support-coin{
