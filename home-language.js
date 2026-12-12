@@ -8,7 +8,7 @@ createGameI18n({
   messages: {
     ko: {
       artist: '혐규', language: '언어 선택', auto: '자동',
-      comics: '4컷 만화', arcade: '오락실', long: '긴 만화', paid: '포스타입 · 유료',
+      comics: '4컷 만화 보러 가기', arcade: '오락실 입장하기', long: '긴 만화 읽기', paid: '포스타입 · 유료', social: 'SNS 계정',
       blog: '블로그', shop: '예술 인패스', contact: '문의', ask: '익명질문',
       support: '후원하기', supportPrompt: '후원하기.', supportYes: '하기.', supportNo: '안 하기.',
       p1: '사람의 뇌는 부정의 개념을 이해 못 해 증명해볼게 코끼리는 생각하지 마',
@@ -18,7 +18,7 @@ createGameI18n({
     },
     en: {
       artist: 'Hyeomgyu', language: 'Choose a language', auto: 'Auto',
-      comics: 'Four-panel comics', arcade: 'Arcade', long: 'Long comics', paid: 'Postype · Paid',
+      comics: 'Read four-panel comics', arcade: 'Enter the arcade', long: 'Read long-form comics', paid: 'Postype · Paid', social: 'Social accounts',
       blog: 'Blog', shop: 'Art Inpass shop', contact: 'Contact', ask: 'Ask anonymously',
       support: 'Support the artist', supportPrompt: 'Support the artist?', supportYes: 'Yes.', supportNo: 'No.',
       p1: 'Your brain can’t grasp a negative. I’ll prove it. Don’t think about an elephant.',
@@ -28,7 +28,7 @@ createGameI18n({
     },
     ja: {
       artist: 'ヒョムギュ', language: '言語を選択', auto: '自動',
-      comics: '4コマ漫画', arcade: 'ゲームセンター', long: '長編漫画', paid: 'Postype · 有料',
+      comics: '4コマ漫画を読む', arcade: 'ゲーセンに入る', long: '長編漫画を読む', paid: 'Postype · 有料', social: 'SNSアカウント',
       blog: 'ブログ', shop: 'アート・インパス', contact: 'お問い合わせ', ask: '匿名で質問',
       support: '作者を応援する', supportPrompt: '応援する？', supportYes: 'する。', supportNo: 'しない。',
       p1: '人間の脳は否定を理解できないんだ。証明してみせるよ。ゾウのことは考えないで。',
@@ -38,7 +38,7 @@ createGameI18n({
     },
     'zh-Hans': {
       artist: 'Hyeomgyu', language: '选择语言', auto: '自动',
-      comics: '四格漫画', arcade: '游戏厅', long: '长篇漫画', paid: 'Postype · 付费',
+      comics: '看四格漫画', arcade: '进入游戏厅', long: '看长篇漫画', paid: 'Postype · 付费', social: '社交账号',
       blog: '博客', shop: 'Art Inpass 商店', contact: '联系', ask: '匿名提问',
       support: '支持作者', supportPrompt: '支持作者吗？', supportYes: '支持。', supportNo: '不了。',
       p1: '人的大脑理解不了否定。我证明给你看。别想大象。',
@@ -48,7 +48,7 @@ createGameI18n({
     },
     'zh-Hant': {
       artist: 'Hyeomgyu', language: '選擇語言', auto: '自動',
-      comics: '四格漫畫', arcade: '遊戲中心', long: '長篇漫畫', paid: 'Postype · 付費',
+      comics: '看四格漫畫', arcade: '進入遊戲中心', long: '看長篇漫畫', paid: 'Postype · 付費', social: '社群帳號',
       blog: '部落格', shop: 'Art Inpass 商店', contact: '聯絡', ask: '匿名提問',
       support: '支持作者', supportPrompt: '支持作者嗎？', supportYes: '支持。', supportNo: '不用。',
       p1: '人的大腦理解不了否定。我證明給你看。別想大象。',

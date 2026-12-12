@@ -37,7 +37,22 @@ h1 { display: flex; align-items: center; gap: 8px; font-size: 42px; font-weight:
 .language { display: flex; align-items: center; position: relative; color: var(--muted); }
 .language svg { width: 17px; height: 17px; position: absolute; left: 0; pointer-events: none; }
 .language select { min-height: 44px; padding: 0 0 0 21px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
-.work { position: relative; min-width: 0; }
+.work {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 2px 3px 0 var(--ink);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.work:active { transform: translate(2px, 3px); box-shadow: none; }
+.work:focus-visible { outline-offset: 5px; }
+.comic { background: var(--white); }
+.comic .original, .comic .lettered { margin: 5px; color: var(--ink); }
 .original img, .cover { display: block; width: 100%; height: auto; }
 .lettered { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
 .original { display: none; }
@@ -65,23 +80,38 @@ h1 { display: flex; align-items: center; gap: 8px; font-size: 42px; font-weight:
 .panel p:lang(ko) { word-break: keep-all; }
 .panel:last-child p { display: grid; align-items: center; text-align: right; padding-right: 13%; }
 .panel svg { display: block; width: 100%; height: auto; }
-.caption { font-size: 25px; line-height: 1.15; font-weight: 800; letter-spacing: -.05em; }
-.caption a { display: flex; align-items: baseline; column-gap: 8px; row-gap: 3px; padding: 9px 0 3px; }
-.caption a::after { content: ""; position: absolute; inset: 0; }
-.work:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
-.caption a:focus-visible { outline: none; }
-.caption small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
-.arrow { margin-inline-start: auto; font-family: Arial, sans-serif; font-size: .86em; line-height: 1; }
-.features { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 23px; }
-.cover { aspect-ratio: 1730 / 909; object-fit: cover; outline: 1px solid #201d1c24; outline-offset: -1px; }
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--ink);
+}
+.caption h2 { font-size: 22px; line-height: 1.2; font-weight: 750; letter-spacing: -.035em; word-break: keep-all; overflow-wrap: anywhere; }
+.caption small { display: block; margin-top: 3px; font-size: 12px; color: #ded9d4; }
+.arrow { display: grid; place-items: center; flex: none; width: 31px; height: 31px; border-radius: 50%; background: var(--white); color: var(--ink); font: 700 22px/1 Arial, sans-serif; }
+.features { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+.features .caption { flex: 1; }
+.cover { aspect-ratio: 1730 / 909; object-fit: cover; }
 .long-cover { object-position: center bottom; }
-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; margin-top: 28px; border-top: 1px solid var(--ink); padding-top: 8px; }
+footer { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; margin-top: 26px; }
+.social { flex-basis: 100%; border-block: 1px solid #cecac4; padding: 15px 0; margin-bottom: 5px; }
+.social h2 { margin-bottom: 8px; font-size: 15px; font-weight: 750; }
+.accounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.accounts a { display: grid; grid-template-columns: 25px minmax(0, 1fr); align-content: center; align-items: center; column-gap: 9px; padding: 8px 12px; min-height: 48px; background: #fff; border: 1px solid #c7c3bd; border-radius: 7px; }
+.accounts svg { grid-row: span 2; width: 25px; height: 25px; }
+.accounts strong { font-size: 14px; }
+.accounts small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .link-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
 .link-group a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; }
 footer .support-coin { margin-inline-start: auto; position: relative; }
 .support-coin::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
 @media (hover: hover) {
-  .work:hover .caption a, .link-group a:hover { color: var(--accent); }
+  .work:hover:not(:active) { transform: translateY(-2px); box-shadow: 2px 5px 0 var(--ink); }
+  .work:hover .arrow { background: var(--yellow); }
+  .accounts a:hover { border-color: var(--ink); background: #f7f5f0; }
+  .link-group a:hover { color: var(--accent); }
   .link-group a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (max-width: 599px) {
@@ -90,15 +120,20 @@ footer .support-coin { margin-inline-start: auto; position: relative; }
   h1 { font-size: 32px; gap: 5px; }
   .face { width: 35px; height: 35px; }
   .lettered { gap: 3px; }
-  .features { gap: 9px; margin-top: 16px; }
-  .caption { font-size: 19px; }
-  .caption a { flex-wrap: wrap; column-gap: 5px; padding-top: 6px; }
-  .caption small { order: 1; flex-basis: 100%; font-size: 11px; }
-  footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; margin-top: 18px; padding-top: 4px; }
-  .link-group:first-child { grid-area: 1 / 1; }
-  .link-group:nth-child(2) { grid-area: 2 / 1; }
-  .link-group:nth-child(3) { grid-area: 1 / 2; justify-content: end; }
-  footer .support-coin { grid-area: 2 / 2; justify-self: end; }
+  .comic .original, .comic .lettered { margin: 3px; }
+  .features { gap: 9px; margin-top: 12px; }
+  .caption { padding: 8px; gap: 5px; }
+  .caption h2 { font-size: 16px; }
+  .comic .caption { padding-inline: 11px; }
+  .comic .caption h2 { font-size: 18px; }
+  .caption small { font-size: 11px; }
+  .arrow { width: 24px; height: 24px; font-size: 18px; }
+  footer { gap: 0 16px; margin-top: 18px; }
+  .social { padding: 12px 0; }
+  .accounts { grid-template-columns: 1fr; gap: 4px; }
+  .accounts a { grid-template-columns: 22px auto minmax(0, 1fr); min-height: 44px; padding: 6px 10px; }
+  .accounts svg { grid-row: auto; width: 22px; height: 22px; }
+  .accounts small { text-align: right; }
   .link-group { gap: 0 10px; }
 }
 
