@@ -7,9 +7,9 @@
   <title data-i18n="artist">혐규</title>
   <link rel="icon" href="assets/face.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home.css?v=support-methods">
   <script src="game-i18n.js" defer></script>
-  <script src="home-language.js" defer></script>
+  <script src="home-language.js?v=support-methods" defer></script>
 </head>
 <body>
   <div class="page">
@@ -114,7 +114,7 @@
         <a href="https://marpple.shop/kr/gyuhyeom/" data-i18n="shop">예술 인패스</a></div>
       <div class="link-group"><a href="mailto:aaffffffffff123@gmail.com" data-i18n="contact">문의</a>
         <a href="https://open.kakao.com/o/smWvLXNi" data-i18n="ask">익명질문</a></div>
-      <button class="support-coin" id="supportCoin" type="button" data-i18n-aria-label="support" data-i18n-title="support" aria-label="후원하기" title="후원하기">
+      <button class="support-coin" id="supportCoin" aria-haspopup="dialog" aria-controls="supportModal" aria-expanded="false" type="button" data-i18n-aria-label="support" data-i18n-title="support" aria-label="후원하기" title="후원하기">
       <svg viewBox="0 0 36 36" aria-hidden="true">
         <path class="coin-face" d="M18.3 2.2C23.6 2.1 29.2 4.7 32.3 9.2c3 4.5 2.4 10.5.8 15.6-1.7 5.2-6.5 8.8-11.8 9.5-5.4.7-11.3-.9-14.9-5-3.6-4-5.3-10-3.6-15.2C4.5 8.9 8.9 4.3 14 2.8c1.4-.4 2.8-.6 4.3-.6Z"/>
         <path class="coin-ring" d="M18.1 5.6c4.6-.1 9.1 2.1 11.6 5.9 2.4 3.7 2 8.6.6 12.6-1.5 4-5.4 6.7-9.7 7.1-4.4.5-9.2-.9-12-4.3-2.8-3.3-3.9-8.2-2.5-12.3 1.4-4.1 5-7.5 9.2-8.6.9-.2 1.9-.4 2.8-.4Z"/>
@@ -123,15 +123,33 @@
     </button>
     </footer>
   </div>
-<div class="support-modal" id="supportModal" hidden>
-  <div class="support-card" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
-    <p id="supportTitle" data-i18n="supportPrompt">후원하기.</p>
-    <div class="support-actions">
-      <a class="support-choice support-choice-primary" id="supportGo" data-i18n="supportYes" href="https://qr.kakaopay.com/Ej9SOogEu">하기.</a>
-      <button class="support-choice support-choice-cancel" id="supportCancel" data-i18n="supportNo" type="button">안 하기.</button>
+<dialog class="support-modal" id="supportModal" aria-labelledby="supportTitle">
+  <div class="support-card">
+    <div id="supportIntro">
+      <h2 id="supportTitle" data-i18n="supportPrompt">후원하기.</h2>
+      <div class="support-actions">
+        <button class="support-choice support-choice-primary" id="supportGo" data-i18n="supportYes" type="button">하기.</button>
+        <button class="support-choice support-choice-cancel" id="supportCancel" data-i18n="supportNo" type="button">안 하기.</button>
+      </div>
+    </div>
+    <div id="supportPicker" hidden>
+      <div class="support-method-header">
+        <h2 id="supportMethodTitle" data-i18n="supportMethod">후원 방법 선택</h2>
+        <button class="support-close" id="supportClose" type="button" aria-label="닫기" data-i18n-aria-label="supportClose"><span aria-hidden="true">×</span></button>
+      </div>
+      <div class="support-methods" id="supportMethods">
+        <a class="support-choice support-method" id="supportKakao" href="https://qr.kakaopay.com/Ej9SOogEu" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#FEE500"/><path d="M16 7.8c-6.3 0-10 3.4-10 7.4 0 2.9 2.1 5.1 5.3 6.4l-1.1 4.1 5.2-3.2h.6c5.8 0 10-3.1 10-7.3 0-4.1-4.2-7.4-10-7.4Z" fill="#29221f"/></svg>
+          <span data-i18n="supportKakao">카카오페이</span><span class="support-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="support-choice support-method" id="supportCoffee" href="https://buymeacoffee.com/aaffffffffff123" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#FFDD00"/><g stroke="#202020" stroke-width="1.8" stroke-linejoin="round"><path d="m9.5 12 1.9 14h9.2l1.9-14Z" fill="#fff"/><path d="m10 15.5.9 6.5h10.2l.9-6.5Z" fill="#FFDD00"/><path d="m10 10 1-3.6h10l1 3.6M8.4 10h15.2v2.8H8.4Z" fill="#fff"/></g></svg>
+          <span lang="en">Buy Me a Coffee</span><span class="support-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
 (() => {
@@ -143,7 +161,9 @@
   let audioContext = null;
   let openTimer = 0;
   let closeTimer = 0;
-  let lastFocus = null;
+  const intro = document.getElementById('supportIntro');
+  const picker = document.getElementById('supportPicker');
+  const methods = document.getElementById('supportMethods');
 
   function playCoinChime(){
     try{
@@ -188,8 +208,12 @@
 
   function showModal(){
     clearTimeout(closeTimer);
-    lastFocus = document.activeElement;
-    modal.hidden = false;
+    openTimer = 0;
+    intro.hidden = false;
+    picker.hidden = true;
+    modal.setAttribute('aria-labelledby', 'supportTitle');
+    modal.showModal();
+    coin.setAttribute('aria-expanded', 'true');
     requestAnimationFrame(() => {
       modal.classList.add('is-open');
       supportGo.focus();
@@ -198,15 +222,17 @@
 
   function closeModal(){
     clearTimeout(openTimer);
+    clearTimeout(closeTimer);
     modal.classList.remove('is-open');
     closeTimer = setTimeout(() => {
-      modal.hidden = true;
-      if(lastFocus) lastFocus.focus();
+      modal.close();
+      coin.setAttribute('aria-expanded', 'false');
+      coin.focus();
     },reduceMotion.matches ? 0 : 170);
   }
 
   coin.addEventListener('click',() => {
-    clearTimeout(openTimer);
+    if(openTimer || modal.open) return;
     playCoinChime();
     coin.classList.remove('is-ringing');
     void coin.offsetWidth;
@@ -214,6 +240,22 @@
     openTimer = setTimeout(showModal,reduceMotion.matches ? 0 : 180);
   });
   coin.addEventListener('animationend',() => coin.classList.remove('is-ringing'));
+  supportGo.addEventListener('click', () => {
+    const first = document.getElementById(document.documentElement.lang === 'ko' ? 'supportKakao' : 'supportCoffee');
+    methods.prepend(first);
+    intro.hidden = true;
+    picker.hidden = false;
+    modal.setAttribute('aria-labelledby', 'supportMethodTitle');
+    first.focus();
+  });
+  methods.addEventListener('click', event => {
+    if(event.target.closest('a')) closeModal();
+  });
+  document.getElementById('supportClose').addEventListener('click',closeModal);
+  modal.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeModal();
+  });
   cancel.addEventListener('click',closeModal);
   modal.addEventListener('click',event => {
     if(event.target === modal) closeModal();
@@ -224,7 +266,6 @@
       clearTimeout(openTimer);
       openTimer = 0;
     }
-    if(!modal.hidden) closeModal();
   });
 })();
 </script>

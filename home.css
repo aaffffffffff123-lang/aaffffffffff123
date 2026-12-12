@@ -193,14 +193,20 @@ footer .support-coin { margin-inline-start: auto; position: relative; }
   position:fixed;
   inset:0;
   z-index:1000;
-  display:grid;
+  margin:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  border:0;
   place-items:center;
   padding:20px;
-  background:rgba(25,23,21,.38);
+  color:var(--ink);
+  background:transparent;
   opacity:0;
   transition:opacity .16s ease;
 }
-.support-modal[hidden]{display:none;}
+.support-modal::backdrop{background:rgba(25,23,21,.38);}
 .support-modal.is-open{opacity:1;}
 .support-card{
   width:min(100%,286px);
@@ -214,7 +220,7 @@ footer .support-coin { margin-inline-start: auto; position: relative; }
   text-align:center;
 }
 .support-modal.is-open .support-card{transform:rotate(-.6deg) translateY(0);}
-.support-card p{margin:0 0 20px;font-size:22px;font-weight:800;letter-spacing:-.045em;}
+.support-card #supportTitle{margin:0 0 20px;font-size:22px;font-weight:800;letter-spacing:-.045em;}
 .support-actions{display:flex;justify-content:center;gap:9px;}
 .support-choice{
   min-width:88px;
@@ -235,5 +241,19 @@ footer .support-coin { margin-inline-start: auto; position: relative; }
 .support-choice-primary{background:var(--yellow);transform:rotate(-1deg);}
 .support-choice-cancel{transform:rotate(1deg);}
 .support-choice:hover{transform:rotate(0) translateY(-2px);}
+
+
+.support-modal[open]{display:grid}
+.support-modal [hidden]{display:none}
+.support-card:has(#supportPicker:not([hidden])){width:min(100%,336px)}
+.support-method-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-8px -6px 12px 0;text-align:left}
+.support-method-header h2{margin:0;font-size:20px;line-height:1.25}
+.support-close{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:27px;cursor:pointer}
+.support-methods{display:grid;gap:12px}
+.support-method{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:54px;padding:8px 12px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--white);color:var(--ink);font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;text-align:left}
+.support-method svg{flex:none;width:32px;height:32px}
+.support-arrow{margin-left:auto;font-size:18px}
+@media (hover:hover){.support-method:hover{background:var(--paper)}}
+.support-method:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
