@@ -245,13 +245,15 @@ footer .support-coin { margin-inline-start: auto; position: relative; }
 
 .support-modal[open]{display:grid}
 .support-modal [hidden]{display:none}
-.support-card:has(#supportPicker:not([hidden])){width:min(100%,336px)}
+.support-card:has(#supportPicker:not([hidden])){width:min(100%,336px);max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:360px),(max-height:360px){.support-card:has(#supportPicker:not([hidden])){padding:15px 14px}.support-card .support-methods{gap:9px}.support-card .support-method-header{margin-bottom:6px}}
 .support-method-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-8px -6px 12px 0;text-align:left}
 .support-method-header h2{margin:0;font-size:20px;line-height:1.25}
 .support-close{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:27px;cursor:pointer}
 .support-methods{display:grid;gap:12px}
 .support-method{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:54px;padding:8px 12px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:var(--white);color:var(--ink);font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;text-align:left}
 .support-method svg{flex:none;width:32px;height:32px}
+.support-method small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#465365}
 .support-arrow{margin-left:auto;font-size:18px}
 @media (hover:hover){.support-method:hover{background:var(--paper)}}
 .support-method:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}

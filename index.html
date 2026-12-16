@@ -23,9 +23,9 @@
   <meta name="twitter:image:alt" content="혐규의 얼굴 로고와 작가명 아래에 코끼리를 떠올리는 만화 인물, 파란 구멍에서 고개를 내민 오락실 얼굴, 입을 크게 벌린 흑백 만화 속 두 인물이 보인다.">
   <link rel="icon" href="assets/face.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-  <link rel="stylesheet" href="home.css?v=support-methods">
+  <link rel="stylesheet" href="home.css?v=afdian-1">
   <script src="game-i18n.js" defer></script>
-  <script src="home-language.js?v=support-methods" defer></script>
+  <script src="home-language.js?v=afdian-1" defer></script>
 </head>
 <body>
   <div class="page">
@@ -162,6 +162,11 @@
           <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#FFDD00"/><g stroke="#202020" stroke-width="1.8" stroke-linejoin="round"><path d="m9.5 12 1.9 14h9.2l1.9-14Z" fill="#fff"/><path d="m10 15.5.9 6.5h10.2l.9-6.5Z" fill="#FFDD00"/><path d="m10 10 1-3.6h10l1 3.6M8.4 10h15.2v2.8H8.4Z" fill="#fff"/></g></svg>
           <span lang="en">Buy Me a Coffee</span><span class="support-arrow" aria-hidden="true">↗</span>
         </a>
+        <a class="support-choice support-method" id="supportAfdian" href="https://afdian.com/order/create?user_id=80200852f99511f1a39252540083324c&amp;remark=&amp;affiliate_code=" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#8758DF"/><path d="M18 5 8 18h7l-1 9 10-14h-7Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span><span lang="zh-Hans">爱发电</span> Afdian<small data-i18n="supportAfdianMethods">위챗페이 · 알리페이</small></span>
+          <span class="support-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
   </div>
@@ -257,12 +262,17 @@
   });
   coin.addEventListener('animationend',() => coin.classList.remove('is-ringing'));
   supportGo.addEventListener('click', () => {
-    const first = document.getElementById(document.documentElement.lang === 'ko' ? 'supportKakao' : 'supportCoffee');
-    methods.prepend(first);
+    const lang = document.documentElement.lang;
+    const kakao = document.getElementById('supportKakao');
+    const coffee = document.getElementById('supportCoffee');
+    const afdian = document.getElementById('supportAfdian');
+    const order = lang === 'zh-Hans' ? [afdian, coffee, kakao] :
+                  lang === 'ko' ? [kakao, coffee, afdian] : [coffee, kakao, afdian];
+    methods.append(...order);
     intro.hidden = true;
     picker.hidden = false;
     modal.setAttribute('aria-labelledby', 'supportMethodTitle');
-    first.focus();
+    order[0].focus();
   });
   methods.addEventListener('click', event => {
     if(event.target.closest('a')) closeModal();
