@@ -22,7 +22,12 @@
   <meta name="twitter:image" content="https://aaffffffffff123-lang.github.io/aaffffffffff123/assets/hyeomgyu-home-share-v1.jpg">
   <meta name="twitter:image:alt" content="혐규의 얼굴 로고와 작가명 아래에 코끼리를 떠올리는 만화 인물, 파란 구멍에서 고개를 내민 오락실 얼굴, 입을 크게 벌린 흑백 만화 속 두 인물이 보인다.">
   <link rel="icon" href="assets/face.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+  <script>
+    // 글꼴이 늦으면 화면이 통째로 멈춘다. 3초만 기다리고 먼저 연다. 글꼴은 오는 대로 입힌다.
+    setTimeout(function () { document.querySelectorAll('link.webfont').forEach(function (l) { if (!l.dataset.done) l.media = 'print'; }); }, 3000);
+  </script>
+  <!-- 글꼴은 오락실 저장소(arcade/fonts)에 둔 것을 같이 쓴다. 거기서 못 받으면 원래 받던 바깥 서버에서 받는다. -->
+  <link class="webfont" rel="stylesheet" href="/arcade/fonts/pretendard.css" onload="this.dataset.done=1;if(this.media==='print')this.media='all'" onerror="this.onerror=null;this.media='print';this.href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css'">
   <link rel="stylesheet" href="home.css?v=afdian-1">
   <script src="game-i18n.js" defer></script>
   <script src="home-language.js?v=afdian-1" defer></script>
